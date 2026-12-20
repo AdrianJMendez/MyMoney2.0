@@ -10,7 +10,7 @@ Actualizado: 2026-12-20
 
 ## Siguiente paso
 
-1. Proyecto Expo con TypeScript estricto, ESLint, Prettier y Jest.
+1. ~~Proyecto Expo con TypeScript estricto, ESLint, Prettier y Jest.~~ Hecho el 2026-12-20, con CI en GitHub Actions (`npm test`, `lint`, `typecheck` en cada PR). Paquete Android `com.adrianjmendez.mymoney2`, para convivir con MyMoney en el mismo teléfono. Falta compilar el development build en la PC (receta de MyMoney, `docs/handoff.md` de ese repositorio).
 2. Núcleo de la fase 1 en `src/core`, con pruebas primero: tipos de dominio, precios (catálogo, variante, precio del evento), totales de venta, saldo de cada venta (voucher), métricas de los tableros.
 
 ## Pendiente de decidir

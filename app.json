@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "MyMoney 2.0",
+    "slug": "mymoney2",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "mymoney2",
+    "userInterfaceStyle": "automatic",
+    "android": {
+      "package": "com.adrianjmendez.mymoney2",
+      "allowBackup": false,
+      "versionCode": 1
+    },
+    "plugins": ["expo-router"],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}
