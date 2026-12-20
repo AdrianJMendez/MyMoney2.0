@@ -336,7 +336,7 @@ Cada fase se cierra con criterios verificados, como en MyMoney. **El modelo de d
 | Fase | Qué entrega | Por qué en ese orden |
 | --- | --- | --- |
 | **0. Descubrimiento** | Repositorio nuevo, respuestas a las preguntas 🔴, glosario aprobado, 30+ frases reales del cliente | Aquí es donde todo falla: no se programa sin esto |
-| **1a. Diseño** | Prototipo visual navegable de las pantallas principales (registrar, tarjeta, evento, tableros, cliente) para que el product owner lo apruebe | El diseño se decide antes de programar pantallas (RNF-12) |
+| **1a. Diseño** ✅ | Prototipo visual navegable de las pantallas principales (registrar, tarjeta, evento, tableros, cliente) para que el product owner lo apruebe. **Aprobado el 2026-12-20:** [prototipo](https://claude.ai/artifact/At6U3mwYSPsrrnYXretHj2) | El diseño se decide antes de programar pantallas (RNF-12) |
 | **1. Negocio en un teléfono** | Negocio, cuentas predeterminadas, productos, ventas por voz, eventos con “¿del evento o fuera?”, tableros del negocio y del evento con filtros | Valida con el cliente lo más valioso rápido, reutilizando MyMoney |
 | **2. Clientes, pedidos y pagos** | Clientes, pedidos por entregar, pagos parciales y totales, pérdidas, facturación por cliente, proveedores, utilidad (si hay costos) | Completa los tableros de la minuta |
 | **3. Dos personas** | Inicio de sesión, invitación, sincronización con Cloudflare, auditoría | Lo más delicado técnicamente, con el modelo ya probado |
@@ -372,6 +372,7 @@ Cualquier idea nueva entra primero aquí, no al desarrollo.
 | Fecha | Cambio |
 | --- | --- |
 | 2026-12-20 | Borrador 1 a partir de la minuta y la llamada |
+| 2026-12-20 | [A] Fase 1a cerrada: el product owner aprobó el prototipo de 6 pantallas (captura con evento, pregunta del gasto, pedido y voucher, tablero del negocio, tablero del evento, comparar eventos). Modo oscuro: mismos tokens, se hace al construir |
 | 2026-12-20 | [A] Diseño bonito: prototipo visual aprobado por el product owner antes de construir pantallas (RNF-12, fase 1a) |
 | 2026-12-20 | [A] P-05 resuelta: puede haber varios eventos activos a la vez; la tarjeta ofrece los abiertos (RF-36) |
 | 2026-12-20 | [A] P-21 resuelta: depende del producto; cada dueño configura sus productos y decide si tienen variantes con precio propio (RF-20a) |
