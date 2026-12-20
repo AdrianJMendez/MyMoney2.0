@@ -5,6 +5,16 @@
 export type Cents = number;
 export type Currency = 'HNL' | 'USD';
 
+export type AccountType = 'cash' | 'bank' | 'card';
+
+/** Where money is: cash, a bank account or a card (RF-10). Its name works as an alias in phrases. */
+export interface Account {
+  id: string;
+  name: string;
+  type: AccountType;
+  archived: boolean;
+}
+
 /** Set when a record was deleted: it stays, with a trace, so sync and audits see it. */
 export interface Deletable {
   deletedAt?: string;
