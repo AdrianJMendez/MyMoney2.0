@@ -1,0 +1,679 @@
+[
+  {
+    "id": "F-01",
+    "text": "Gastamos 1.500 lempiras en verduras en la Colonia con Cuentavac",
+    "expect": [
+      {
+        "kind": "expense",
+        "amount": 150000,
+        "accountId": "bac",
+        "place": "La Colonia",
+        "categoryId": "insumos",
+        "eventId": "xmas",
+        "questionFields": ["destination"]
+      }
+    ]
+  },
+  {
+    "id": "F-02",
+    "text": "El cliente nos pagó 1.500 que nos debía, de dos pasteles tales que ya estaban como objeto",
+    "expect": [
+      {
+        "kind": "payment",
+        "amount": 150000,
+        "saleId": "s-luis",
+        "customerId": "luis",
+        "settles": true
+      }
+    ]
+  },
+  {
+    "id": "G-01",
+    "text": "Vendimos 3 pasteles de 350",
+    "expect": [
+      {
+        "kind": "sale",
+        "lines": [
+          {
+            "productId": "cake",
+            "variantId": "vanilla",
+            "quantity": 3,
+            "unitPrice": 35000
+          }
+        ],
+        "total": 105000,
+        "accountId": "cash",
+        "eventId": "xmas",
+        "customerId": null,
+        "isOrder": false,
+        "paidAmount": 105000,
+        "noQuestions": true
+      }
+    ]
+  },
+  {
+    "id": "G-02",
+    "text": "Se vendieron 10 platos de arroz en efectivo",
+    "expect": [
+      {
+        "kind": "sale",
+        "lines": [
+          {
+            "productId": "rice",
+            "quantity": 10,
+            "unitPrice": 8000
+          }
+        ],
+        "total": 80000,
+        "accountId": "cash",
+        "paidAmount": 80000,
+        "noQuestions": true
+      }
+    ]
+  },
+  {
+    "id": "G-03",
+    "text": "Doña Marta pidió 2 pasteles para el sábado",
+    "expect": [
+      {
+        "kind": "sale",
+        "lines": [
+          {
+            "productId": "cake",
+            "quantity": 2,
+            "unitPrice": 40000
+          }
+        ],
+        "customerId": "marta",
+        "isOrder": true,
+        "deliverOn": "2026-12-26",
+        "paidAmount": 0,
+        "questionFields": ["variant"]
+      }
+    ]
+  },
+  {
+    "id": "G-04",
+    "text": "Le vendimos un pastel a Isaac, nos paga el viernes",
+    "expect": [
+      {
+        "kind": "sale",
+        "lines": [
+          {
+            "productId": "cake",
+            "quantity": 1
+          }
+        ],
+        "customerId": "isaac",
+        "isOrder": false,
+        "dueOn": "2026-12-25",
+        "paidAmount": 0,
+        "questionFields": ["variant"]
+      }
+    ]
+  },
+  {
+    "id": "G-05",
+    "text": "Isaac nos dio 200 de adelanto",
+    "expect": [
+      {
+        "kind": "payment",
+        "amount": 20000,
+        "saleId": "s-isaac",
+        "customerId": "isaac",
+        "settles": false
+      }
+    ]
+  },
+  {
+    "id": "G-06",
+    "text": "Doña Marta ya pagó todo",
+    "expect": [
+      {
+        "kind": "payment",
+        "amount": 120000,
+        "saleId": "s-marta",
+        "settles": true
+      }
+    ]
+  },
+  {
+    "id": "G-07",
+    "text": "Ya entregamos los pasteles de doña Marta",
+    "expect": [
+      {
+        "kind": "delivery",
+        "saleId": "s-marta",
+        "customerId": "marta"
+      }
+    ]
+  },
+  {
+    "id": "G-08",
+    "text": "Lo de Isaac ya no lo vamos a cobrar",
+    "expect": [
+      {
+        "kind": "write-off",
+        "saleId": "s-isaac",
+        "amount": 40000
+      }
+    ]
+  },
+  {
+    "id": "G-09",
+    "text": "Nos transfirieron 700 a la BAC por el pedido de Karla",
+    "expect": [
+      {
+        "kind": "payment",
+        "amount": 70000,
+        "saleId": "s-karla",
+        "accountId": "bac"
+      }
+    ]
+  },
+  {
+    "id": "G-10",
+    "text": "Vendimos 2 pasteles y 5 platos de arroz",
+    "expect": [
+      {
+        "kind": "sale",
+        "lines": [
+          {
+            "productId": "cake",
+            "quantity": 2
+          }
+        ]
+      },
+      {
+        "kind": "sale",
+        "lines": [
+          {
+            "productId": "rice",
+            "quantity": 5,
+            "unitPrice": 8000
+          }
+        ],
+        "total": 40000
+      }
+    ]
+  },
+  {
+    "id": "G-11",
+    "text": "Compramos harina y azúcar para los pasteles, 850 en Pricesmart",
+    "expect": [
+      {
+        "kind": "expense",
+        "amount": 85000,
+        "productId": "cake",
+        "destination": "product",
+        "eventId": "xmas",
+        "place": "Pricesmart",
+        "categoryId": "insumos",
+        "noQuestions": true
+      }
+    ]
+  },
+  {
+    "id": "G-12",
+    "text": "Pagamos 600 de transporte",
+    "expect": [
+      {
+        "kind": "expense",
+        "amount": 60000,
+        "destination": "event-general",
+        "eventId": "xmas",
+        "categoryId": "transporte",
+        "noQuestions": true
+      }
+    ]
+  },
+  {
+    "id": "G-13",
+    "text": "Gastamos 300 en gas",
+    "expect": [
+      {
+        "kind": "expense",
+        "amount": 30000,
+        "categoryId": "gas",
+        "questionFields": ["destination"]
+      }
+    ]
+  },
+  {
+    "id": "G-14",
+    "text": "Pagamos la luz del local, 1.200 con la BAC",
+    "expect": [
+      {
+        "kind": "expense",
+        "amount": 120000,
+        "accountId": "bac",
+        "categoryId": "servicios",
+        "questionFields": ["destination"]
+      }
+    ]
+  },
+  {
+    "id": "G-15",
+    "text": "Le compramos 40 libras de arroz a Don Chepe, 900",
+    "expect": [
+      {
+        "kind": "expense",
+        "amount": 90000,
+        "supplierId": "chepe",
+        "productId": "rice",
+        "categoryId": "insumos"
+      }
+    ]
+  },
+  {
+    "id": "G-16",
+    "text": "Pagamos 2,500 de la renta",
+    "expect": [
+      {
+        "kind": "expense",
+        "amount": 250000,
+        "categoryId": "renta",
+        "destination": "outside",
+        "eventId": null,
+        "noQuestions": true
+      }
+    ]
+  },
+  {
+    "id": "G-17",
+    "text": "Empezamos el evento de Navidad",
+    "expect": [
+      {
+        "kind": "event-start",
+        "eventId": "xmas"
+      }
+    ]
+  },
+  {
+    "id": "G-18",
+    "text": "Cerramos Navidad",
+    "expect": [
+      {
+        "kind": "event-close",
+        "eventId": "xmas"
+      }
+    ]
+  },
+  {
+    "id": "G-19",
+    "text": "Para Navidad el pastel va a 400",
+    "expect": [
+      {
+        "kind": "event-price",
+        "eventId": "xmas",
+        "productId": "cake",
+        "price": 40000
+      }
+    ]
+  },
+  {
+    "id": "G-20",
+    "text": "Agrega el pastel de chocolate a 380",
+    "expect": [
+      {
+        "kind": "product-new",
+        "name": "Pastel de chocolate",
+        "price": 38000,
+        "variantOf": "cake"
+      }
+    ]
+  },
+  {
+    "id": "G-21",
+    "text": "El plato de arroz nos sale como en 45",
+    "expect": [
+      {
+        "kind": "product-cost",
+        "productId": "rice",
+        "avgUnitCost": 4500
+      }
+    ]
+  },
+  {
+    "id": "G-22",
+    "text": "Esto no es del evento",
+    "expect": [
+      {
+        "kind": "not-event"
+      }
+    ]
+  },
+  {
+    "id": "G-23",
+    "text": "¿Cuánto hemos vendido en Navidad?",
+    "expect": [
+      {
+        "kind": "query",
+        "query": "event-sales",
+        "eventId": "xmas"
+      }
+    ]
+  },
+  {
+    "id": "G-24",
+    "text": "¿Quién nos debe?",
+    "expect": [
+      {
+        "kind": "query",
+        "query": "who-owes"
+      }
+    ]
+  },
+  {
+    "id": "G-25",
+    "text": "¿Cuánto nos debe Isaac?",
+    "expect": [
+      {
+        "kind": "query",
+        "query": "customer-balance",
+        "customerId": "isaac"
+      }
+    ]
+  },
+  {
+    "id": "G-26",
+    "text": "¿Qué pedidos hay para el domingo?",
+    "expect": [
+      {
+        "kind": "query",
+        "query": "orders-on",
+        "date": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "G-27",
+    "text": "¿Cuánto ganamos esta quincena?",
+    "expect": [
+      {
+        "kind": "query",
+        "query": "profit",
+        "period": "fortnight"
+      }
+    ]
+  },
+  {
+    "id": "G-28",
+    "text": "Vendimos 4 pasteles, 2 nos los pagaron y 2 quedaron pendientes con Karla",
+    "expect": [
+      {
+        "kind": "sale",
+        "lines": [
+          {
+            "productId": "cake",
+            "quantity": 4,
+            "unitPrice": 40000
+          }
+        ],
+        "customerId": "karla",
+        "paidAmount": 80000,
+        "questionFields": ["split"]
+      }
+    ]
+  },
+  {
+    "id": "A-01",
+    "text": "Vendí un pastel de 350",
+    "expect": [
+      {
+        "kind": "sale",
+        "lines": [
+          {
+            "productId": "cake",
+            "variantId": "vanilla",
+            "quantity": 1,
+            "unitPrice": 35000
+          }
+        ],
+        "total": 35000
+      }
+    ]
+  },
+  {
+    "id": "A-02",
+    "text": "Vendí 5 platos de arroz",
+    "expect": [
+      {
+        "kind": "sale",
+        "lines": [
+          {
+            "productId": "rice",
+            "quantity": 5,
+            "unitPrice": 8000
+          }
+        ],
+        "total": 40000
+      }
+    ]
+  },
+  {
+    "id": "A-03",
+    "text": "Le vendí 3 pasteles a doña Marta, me paga el viernes",
+    "expect": [
+      {
+        "kind": "sale",
+        "lines": [
+          {
+            "productId": "cake",
+            "quantity": 3
+          }
+        ],
+        "customerId": "marta",
+        "dueOn": "2026-12-25",
+        "isOrder": false,
+        "paidAmount": 0
+      }
+    ]
+  },
+  {
+    "id": "A-04",
+    "text": "Doña Marta pagó 500",
+    "expect": [
+      {
+        "kind": "payment",
+        "amount": 50000,
+        "saleId": "s-marta",
+        "settles": false
+      }
+    ]
+  },
+  {
+    "id": "A-05",
+    "text": "Le vendí un pastel a Isaac para el domingo",
+    "expect": [
+      {
+        "kind": "sale",
+        "lines": [
+          {
+            "productId": "cake",
+            "quantity": 1
+          }
+        ],
+        "customerId": "isaac",
+        "isOrder": true,
+        "deliverOn": "2026-12-27",
+        "paidAmount": 0
+      }
+    ]
+  },
+  {
+    "id": "A-06",
+    "text": "Ya entregué el pastel de Isaac",
+    "expect": [
+      {
+        "kind": "delivery",
+        "saleId": "s-isaac"
+      }
+    ]
+  },
+  {
+    "id": "A-07",
+    "text": "Isaac solo pagó la mitad",
+    "expect": [
+      {
+        "kind": "payment",
+        "amount": 20000,
+        "saleId": "s-isaac",
+        "settles": false
+      }
+    ]
+  },
+  {
+    "id": "A-08",
+    "text": "Isaac ya pagó todo",
+    "expect": [
+      {
+        "kind": "payment",
+        "amount": 40000,
+        "saleId": "s-isaac",
+        "settles": true
+      }
+    ]
+  },
+  {
+    "id": "A-09",
+    "text": "No le voy a cobrar a Isaac",
+    "expect": [
+      {
+        "kind": "write-off",
+        "saleId": "s-isaac",
+        "amount": 40000
+      }
+    ]
+  },
+  {
+    "id": "A-10",
+    "text": "Compré harina 450 en La Colonia",
+    "expect": [
+      {
+        "kind": "expense",
+        "amount": 45000,
+        "place": "La Colonia",
+        "categoryId": "insumos",
+        "questionFields": ["destination"]
+      }
+    ]
+  },
+  {
+    "id": "A-11",
+    "text": "Pagué la luz del local 1,200",
+    "expect": [
+      {
+        "kind": "expense",
+        "amount": 120000,
+        "categoryId": "servicios",
+        "accountId": "cash"
+      }
+    ]
+  },
+  {
+    "id": "A-12",
+    "text": "Empezó Navidad",
+    "expect": [
+      {
+        "kind": "event-start",
+        "eventId": "xmas"
+      }
+    ]
+  },
+  {
+    "id": "A-13",
+    "text": "Terminó el evento",
+    "expect": [
+      {
+        "kind": "event-close",
+        "eventId": "xmas"
+      }
+    ]
+  },
+  {
+    "id": "A-14",
+    "text": "Vendí un pastel para el domingo",
+    "expect": [
+      {
+        "kind": "sale",
+        "isOrder": true,
+        "deliverOn": "2026-12-27",
+        "customerId": null,
+        "questionFields": ["customer"]
+      }
+    ]
+  },
+  {
+    "id": "A-15",
+    "text": "Vendimos 2 pasteles de tres leches fuera del evento",
+    "expect": [
+      {
+        "kind": "sale",
+        "lines": [
+          {
+            "productId": "cake",
+            "variantId": "tres",
+            "quantity": 2,
+            "unitPrice": 42000
+          }
+        ],
+        "total": 84000,
+        "eventId": null,
+        "noQuestions": true
+      }
+    ]
+  },
+  {
+    "id": "A-16",
+    "text": "Vendí 3 quesadillas",
+    "expect": [
+      {
+        "kind": "sale",
+        "lines": [
+          {
+            "productId": "quesadilla",
+            "quantity": 3,
+            "unitPrice": 7500
+          }
+        ],
+        "total": 22500,
+        "eventId": "xmas"
+      }
+    ]
+  },
+  {
+    "id": "A-17",
+    "text": "Ayer vendimos 4 platos de arroz",
+    "expect": [
+      {
+        "kind": "sale",
+        "lines": [
+          {
+            "productId": "rice",
+            "quantity": 4
+          }
+        ],
+        "soldOn": "2026-12-19"
+      }
+    ]
+  },
+  {
+    "id": "A-18",
+    "text": "Vendí 2 tamales de 25",
+    "expect": [
+      {
+        "kind": "sale",
+        "lines": [
+          {
+            "productName": "tamales",
+            "quantity": 2,
+            "unitPrice": 2500
+          }
+        ],
+        "total": 5000,
+        "questionFields": ["product"]
+      }
+    ]
+  }
+]
